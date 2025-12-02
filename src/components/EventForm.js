@@ -17,30 +17,57 @@ const EventForm = ({ eventDetails, onEventDetailsChange }) => {
         <div>
             <form onSubmit={(e) => { e.preventDefault(); handleDownload(); }}>
                 <div>
-                    <label>Event Title:</label>
-                    <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} required />
+                    <label>📅 Event Title</label>
+                    <input 
+                        type="text" 
+                        value={title} 
+                        onChange={(e) => setTitle(e.target.value)} 
+                        placeholder="Enter event title"
+                        required 
+                    />
+                </div>
+                <div className="form-row">
+                    <div>
+                        <label>📆 Date</label>
+                        <input type="date" value={date} onChange={(e) => setDate(e.target.value)} required />
+                    </div>
+                    <div>
+                        <label>🕐 Time</label>
+                        <input type="time" value={time} onChange={(e) => setTime(e.target.value)} required />
+                    </div>
                 </div>
                 <div>
-                    <label>Date:</label>
-                    <input type="date" value={date} onChange={(e) => setDate(e.target.value)} required />
+                    <label>⏱️ Duration (minutes)</label>
+                    <input 
+                        type="number" 
+                        value={duration} 
+                        onChange={(e) => setDuration(e.target.value)} 
+                        placeholder="90"
+                        min="1"
+                        required 
+                    />
                 </div>
                 <div>
-                    <label>Time:</label>
-                    <input type="time" value={time} onChange={(e) => setTime(e.target.value)} required />
+                    <label>📍 Location</label>
+                    <input 
+                        type="text" 
+                        value={location} 
+                        onChange={(e) => setLocation(e.target.value)} 
+                        placeholder="Enter event location"
+                        required
+                    />
                 </div>
                 <div>
-                    <label>Duration (min):</label>
-                    <input type="number" value={duration} onChange={(e) => setDuration(e.target.value)} required />
+                    <label>📝 Description</label>
+                    <textarea 
+                        className="description-field" 
+                        value={description} 
+                        onChange={(e) => setDescription(e.target.value)} 
+                        placeholder="Add event details and description"
+                        required
+                    ></textarea>
                 </div>
-                <div>
-                    <label>Location:</label>
-                    <input type="text" value={location} onChange={(e) => setLocation(e.target.value)} required/>
-                </div>
-                <div>
-                    <label>Description:</label>
-                    <textarea className="description-field" value={description} onChange={(e) => setDescription(e.target.value)} required></textarea>
-                </div>
-                <button type="submit">Download ICS</button>
+                <button type="submit">📥 Download Calendar Event</button>
             </form>
         </div>
     );
